@@ -30,7 +30,7 @@
 		function init(){
 		  // 日付入力パーツ初期化
 		  dateTimeApp = new expGuiDateTime(document.getElementById("dateTime"));
-		  dateTimeApp.dispDateTime();
+		  dateTimeApp.dispDateTime(dateTimeApp.SEARCHTYPE_DIA);
 		}
 		// -->
 		    </script>

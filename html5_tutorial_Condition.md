@@ -30,7 +30,7 @@
 		function init(){
 		  // 日付入力パーツ初期化
 		  conditonApp = new expGuiCondition(document.getElementById("condition"));
-		  conditonApp.dispCondition();
+		  conditonApp.dispConditionLight();
 		}
 		// -->
 		    </script>

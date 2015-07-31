@@ -1,15 +1,12 @@
 # WebAPI Document - GUIソリューション - チュートリアル
 
- * **経路表示**
+ * **経路探索**
 
- 平均経路探索、ダイヤ探索を行い、経路を表示します。<br>
- 経路はタブにて切り替えが可能で、最大20件の経路表示が行えます。<br>
- なお、表示する金額を片道・往復・定期券から選択でき、定期券の控除も行えます。<br>
+ 「駅すぱあとが」が提供する無料乗り換え案内サイト「[Roote](http://roote.ekispert.net/)」を使い、探索結果を表示するためのURLを生成します。 
 
  ''インクルード''
 
-		<script type="text/javascript" src="expGuiCourse.js?key=keycode" charset="UTF-8"></script>
-		<link class="css" rel="stylesheet" type="text/css" href="expCss/expGuiCourse.css">
+		<script type="text/javascript" src="expGuiCourseLight.js?key=keycode" charset="UTF-8"></script>
 
  ''サンプルコード''
 
@@ -19,8 +16,7 @@
 		    <title>
 		    Webサービスサンプル
 		    </title>
-		    <link class="css" rel="stylesheet" type="text/css" href="expCss/expGuiCourse.css">
-		    <script type="text/javascript" src="expGuiCourse.js?key=keycode" charset="UTF-8">
+		    <script type="text/javascript" src="../etc/expGuiCourseLight.js?key=keycode">
 		    </script>
 		    <script type="text/javascript">
 		      <!--
@@ -29,37 +25,41 @@
 		 * パーツを初期化
 		 */
 		function init(){
-		  // 経路表示パーツ初期化
-		  document.getElementById("result").innerHTML="";
-		  resultApp = new expGuiCourse(document.getElementById("result"));
-		  resultApp.setConfigure("PriceChange",true);// 変更を許可
-		  resultApp.setConfigure("PriceChangeRefresh",true);// 再読み込みをオン
-		  resultApp.setConfigure("AssignDia",true);
+		  // 経路探索パーツ初期化
+		  resultApp = new expGuiCourseLight();
 		  // 探索条件
-		  var searchWord = "";
-		  // 発着地リストを作成
-		  searchWord +="viaList=高円寺:東京";
-		  searchWord += '&searchType=plain';
-		  // 探索結果数
-		  searchWord += '&answerCount='+ String(10);
-		  searchWord += '&assignDetailRoute=高円寺:ＪＲ総武線:Up:新宿';
-		  // 探索を実行
-		  var price = resultApp.PRICE_ONEWAY;
-		  resultApp.search(searchWord,price,result);
+		  var searchInterface = resultApp.createSearchInterface();
+		  searchInterface.setFrom("高円寺");
+		  searchInterface.setTo("新大阪");
+		  searchInterface.setSearchType(resultApp.SEARCHTYPE_DEPARTURE);
+		  searchInterface.setPlane(false);
+		  searchInterface.setShinkansen(true);
+		  resultApp.search(searchInterface,result);
 		}
 		/*
 		 * 探索実行時のコールバック関する
 		 */
 		function result(isSuccess){
 		  if(!isSuccess){
-		    alert("探索結果が取得できませんでした");
+		    alert("探索行えません");
+		  }else{
+		    document.getElementById("result").style.display = "block";
 		  }
+		}
+		/*
+		 * Rooteの結果を表示
+		 */
+		function openRoote(){
+		  window.open(resultApp.getResourceURI(), 'Roote', 'width=1000, height=600, menubar=no, toolbar=no, scrollbars=yes');
 		}
 		// -->
 		    </script>
 		  </head>
 		  <body onLoad="Javascript:init();">
-		    <div id="result">
+		    <div id="result" style="display: none;">
+		      <a href="javascript:openRoote()">
+		        Rooteの探索結果を表示する
+		      </a>
 		    </div>
 		  </body>
 		</html>

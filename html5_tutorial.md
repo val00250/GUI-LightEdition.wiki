@@ -48,9 +48,7 @@
  1. [日付入力パーツ](html5_tutorial_DateTime)
  1. [駅名入力パーツ](html5_tutorial_Station)
  1. [探索条件パーツ](html5_tutorial_Condition)
- 1. [ランドマークパーツ](html5_tutorial_Landmark)
- 1. [回数券情報パーツ](html5_tutorial_Coupon)
- 1. [経路探索パーツ](html5_tutorial_CourseLight)
+ 1. [経路表示パーツ](html5_tutorial_CourseLight)
  1. [駅情報パーツ](html5_tutorial_StationInfo)
  1. [路線情報パーツ](html5_tutorial_Rail)
 

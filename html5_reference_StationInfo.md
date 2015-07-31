@@ -12,7 +12,6 @@
 
  | 書式 | 戻り値 | 解説 |
  | ---- | ------ | ---- |
- | searchStation(lati, longi, gcs, [, radius [, listener ]]) | なし | 駅を指定した座標（緯度経度）と半径（m）で検索します |
  | getStation(stationName [, listener ]) | なし | 駅名で駅情報を取得します |
  | getStationOldName(oldName [, listener ]) | なし | 旧駅名で駅情報を取得します |
  | getAllStation([ listener ]) | なし | 名称を指定せずに駅情報を取得します |
@@ -69,6 +68,5 @@
  | ------------ | ---- | ---- |
  | apiURL | 文字列(URL) | APIのURLを指定します |
  | agent | [定数](html5_reference_Value):端末種別 | 指定した端末種別向けのデザインに変更します |
- | ssl | true:https通信/false:http通信 | SSL暗号化通信のオンオフを切り替えます |
 
  ※端末種別の指定は指定した端末以外を制限するものではありません。

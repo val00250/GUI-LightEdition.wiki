@@ -47,18 +47,18 @@
 		  }
 		}
 		/*
-		 * Rooteの結果を表示
+		 * 駅すぱあと for WEBの結果を表示
 		 */
-		function openRoote(){
-		  window.open(resultApp.getResourceURI(), 'Roote', 'width=1000, height=600, menubar=no, toolbar=no, scrollbars=yes');
+		function openWeb(){
+		  window.open(resultApp.getResourceURI(), '駅すぱあと for WEB', 'width=1000, height=600, menubar=no, toolbar=no, scrollbars=yes');
 		}
 		// -->
 		    </script>
 		  </head>
 		  <body onLoad="Javascript:init();">
 		    <div id="result" style="display: none;">
-		      <a href="javascript:openRoote()">
-		        Rooteの探索結果を表示する
+		      <a href="javascript:openWeb()">
+		        駅すぱあと for WEBの探索結果を表示する
 		      </a>
 		    </div>
 		  </body>

@@ -14,7 +14,7 @@
  | ---- | ------ | ---- |
  | search(searchInterface [, listener ]) | なし | 探索オブジェクトで経路探索を行います |
  | createSearchInterface() | object | 探索オブジェクトを作成します |
- | getResourceURI() | string | RooteのURLを取得します |
+ | getResourceURI() | string | 駅すぱあと for WEBのURLを取得します |
 
  * **searchInterface**
 

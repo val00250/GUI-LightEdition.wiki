@@ -47,10 +47,10 @@
 		  }
 		}
 		/*
-		 * 駅すぱあと for WEBの結果を表示
+		 * 駅すぱあと for webの結果を表示
 		 */
 		function openWeb(){
-		  window.open(resultApp.getResourceURI(), '駅すぱあと for WEB', 'width=1000, height=600, menubar=no, toolbar=no, scrollbars=yes');
+		  window.open(resultApp.getResourceURI(), '駅すぱあと for web', 'width=1000, height=600, menubar=no, toolbar=no, scrollbars=yes');
 		}
 		// -->
 		    </script>
@@ -58,7 +58,7 @@
 		  <body onLoad="Javascript:init();">
 		    <div id="result" style="display: none;">
 		      <a href="javascript:openWeb()">
-		        駅すぱあと for WEBの探索結果を表示する
+		        駅すぱあと for webの探索結果を表示する
 		      </a>
 		    </div>
 		  </body>
